@@ -1,0 +1,15 @@
+(defsrc
+  a s d f j k l ;
+)
+
+(defalias
+  met_a (tap-hold 200 200 a lmet)
+  alt_s (tap-hold 200 200 s lalt)
+  ctl_d (tap-hold 200 200 d lctl)
+  sft_f (tap-hold 200 200 f lsft)
+  ;; ... repeat for right hand
+)
+
+(deflayer default
+  @met_a @alt_s @ctl_d @sft_f j k l ;
+)

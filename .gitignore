@@ -1,0 +1,8 @@
+# App state that can hold login tokens or credentials; never commit
+gh/
+gcloud/
+stripe/
+github-copilot/
+configstore/
+opencode/
+cagent/
