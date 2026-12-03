@@ -33,11 +33,11 @@ vim.api.nvim_create_autocmd("TermOpen", {
   callback = function()
     local opts = { buffer = true, silent = true }
 
-    -- Leave terminal and move to adjacent window
-    vim.keymap.set("t", "<C-h>", "<C-\\><C-n><C-w>h", opts)
-    vim.keymap.set("t", "<C-j>", "<C-\\><C-n><C-w>j", opts)
-    vim.keymap.set("t", "<C-k>", "<C-\\><C-n><C-w>k", opts)
-    vim.keymap.set("t", "<C-l>", "<C-\\><C-n><C-w>l", opts)
+    -- Leave terminal and move to the adjacent nvim window or Rex pane
+    vim.keymap.set("t", "<C-h>", "<C-\\><C-n><cmd>RexFocusLeft<CR>", opts)
+    vim.keymap.set("t", "<C-j>", "<C-\\><C-n><cmd>RexFocusDown<CR>", opts)
+    vim.keymap.set("t", "<C-k>", "<C-\\><C-n><cmd>RexFocusUp<CR>", opts)
+    vim.keymap.set("t", "<C-l>", "<C-\\><C-n><cmd>RexFocusRight<CR>", opts)
 
     -- Scroll the program running in the terminal (e.g. Claude Code)
     vim.keymap.set("t", "<M-u>", "<PageUp>", opts)
