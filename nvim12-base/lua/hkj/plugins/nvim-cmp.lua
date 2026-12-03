@@ -11,8 +11,6 @@ vim.pack.add({
   { src = "https://github.com/saadparwaiz1/cmp_luasnip",     version = "master" },
   { src = "https://github.com/rafamadriz/friendly-snippets", version = "main" },
   { src = "https://github.com/onsails/lspkind.nvim",         version = "master" },
-  "https://github.com/zbirenbaum/copilot.lua",
-  "https://github.com/zbirenbaum/copilot-cmp",
 })
 
 -- Optional: LuaSnip build step equivalent of `build = "make install_jsregexp"`
@@ -23,8 +21,6 @@ vim.pack.add({
 -- lazy-load-ish: configure on InsertEnter
 --
 
-require("copilot").setup({ suggestion = { enabled = false }, panel = { enabled = false } })
-require("copilot_cmp").setup()
 
 vim.api.nvim_create_autocmd("InsertEnter", {
   group = vim.api.nvim_create_augroup("nvim-cmp-pack", { clear = true }),
@@ -56,7 +52,6 @@ vim.api.nvim_create_autocmd("InsertEnter", {
       }),
       sources = cmp.config.sources({
         { name = "nvim_lsp" },
-        { name = "copilot" },
         { name = "luasnip" },
         { name = "buffer" },
         { name = "path" },
